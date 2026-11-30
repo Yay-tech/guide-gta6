@@ -17,3 +17,8 @@ Format : date · heure · plateforme · texte · média · crédit · lien
 - vct7-08-paulwalker.mp4 (29,6 s) · SECRET #08 · à publier le 30/11 ou le 01/12
 - vct7-09-realdog.mp4 (26,4 s) · SECRET #09 · le lendemain (annoncé dans #08) ; phrase finale sur les playlists coupée, remplacée par « Follow for secret #10 »
 - Décision de Yaya : pas de vidéo sur les playlists secrètes
+
+## Montage explosif (30/11/2026, demande de Yaya : « plus explosif, style MrBeast »)
+- vct_boom.py : 1 à 3 mots géants à la fois, éclats BD, lignes de vitesse en intro, zooms, secousses, flashs, boom grave à chaque étape, pops sur les mots, volume normalisé à -14 LUFS
+- en-v8 : vct7-08-paulwalker.mp4 et vct7-09-realdog.mp4 remplacent les versions en-v7
+- Son : les fichiers ont bien une piste audio ; l'aperçu du chat démarre souvent en muet
