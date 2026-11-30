@@ -335,7 +335,7 @@ def build_realdog():
     real = gradient([(0, (150, 190, 220)), (0.25, (190, 215, 230)), (0.3, (60, 100, 60)), (0.36, (40, 80, 50)), (0.37, (90, 110, 90)), (1, (70, 90, 80))], h=split)
     rd = ImageDraw.Draw(real)
     for k in range(9): rd.ellipse([k * 140 - 60, 190, k * 140 + 120, 330], fill=(50, 90, 55))
-    rng = np.random.default_rng(1)
+    rng = np.random.default_rng(1); grains = [rng.normal(0, 9, (split, W, 3)) for _ in range(4)]  # grain réutilisé : fichier vidéo plus léger
     def draw(t):
         im = ocean(t)
         top = real.copy(); td = ImageDraw.Draw(top)
@@ -344,7 +344,7 @@ def build_realdog():
         x = int(W / 2 - 260 + 200 * math.sin(t * 0.5 + 1)); js = jetski(t).resize((416, 240))
         top.alpha_composite(js, (x, 470 + int(8 * math.sin(t * 3))))
         g = np.array(top.convert("L")).astype(float); col = np.array(top.convert("RGB")).astype(float)
-        mix = col * 0.45 + g[..., None] * 0.55 + rng.normal(0, 9, col.shape)  # couleurs ternes + grain : vidéo de téléphone
+        mix = col * 0.45 + g[..., None] * 0.55 + grains[int(t * 12) % 4]  # couleurs ternes + grain : vidéo de téléphone
         top = Image.fromarray(np.clip(mix, 0, 255).astype(np.uint8)).convert("RGBA")
         sh = int(4 * math.sin(t * 7)); im.alpha_composite(top, (sh, 0))
         d = ImageDraw.Draw(im)
