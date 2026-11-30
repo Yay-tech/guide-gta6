@@ -11,3 +11,9 @@ Format : date · heure · plateforme · texte · média · crédit · lien
 - vct6-02-realegg.mp4 (27 s) · œuf au sommet de la tour radio · MÊME SUJET que yt-04 (sans voix, 12 % regardé) : publié comme test A/B voix + accroche courte, en dernier
 - vct6-03-playlists : en attente de playlist.mp3
 - Décors : océan, tour radio, club (vct_scenes.py)
+
+## Lot voix n°3, format série (30/11/2026)
+- Relevé du 30/11 : œuf avec voix 1,1k (contre 171 sans voix), chien 1,1k, maison 1,2k, portail 522, chapeau 207, rumeur PC 25, 4 choses 1,1k, GTA 7 1,1k, conseils du jour 349
+- vct7-08-paulwalker.mp4 (29,6 s) · SECRET #08 · à publier le 30/11 ou le 01/12
+- vct7-09-realdog.mp4 (26,4 s) · SECRET #09 · le lendemain (annoncé dans #08) ; phrase finale sur les playlists coupée, remplacée par « Follow for secret #10 »
+- Décision de Yaya : pas de vidéo sur les playlists secrètes
