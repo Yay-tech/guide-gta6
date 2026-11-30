@@ -4,7 +4,8 @@ la musique baisse automatiquement quand la voix parle ; l'accroche est entièrem
 Usage : python3 vct_voice.py DOSSIER_SORTIE nom_du_short chemin_voix.mp3"""
 import os, re, subprocess, sys, wave
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
+import math
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import vct_v3 as V, vct_audio as A
 from vct_scenes import SCENES
@@ -58,7 +59,25 @@ def mix(voice, theme, total, cuts, out):
     st = (np.stack([out_a, out_a], 1) * 32767).astype(np.int16)
     with wave.open(out, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(A.SR); w.writeframes(st.tobytes())
 
-def render(name, look, segs, credit, voice_path, out_dir, hook_text):
+
+def flamingo():
+    """Mascotte de la chaîne : flamant rose néon à lunettes de soleil (création originale)."""
+    im = Image.new("RGBA", (360, 560), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    P, P2 = (255, 90, 170), (255, 140, 200)
+    d.line([(190, 400), (200, 545)], fill=P, width=10); d.line([(165, 400), (150, 470), (205, 470)], fill=P, width=9)  # pattes
+    d.ellipse([90, 250, 300, 420], fill=P)                                                      # corps
+    d.polygon([(110, 300), (40, 280), (95, 360)], fill=P2)                                    # queue
+    d.chord([150, 280, 290, 390], 200, 360, fill=P2)                                          # aile
+    neck = [(255 - 60 * math.sin(math.pi * u) + 10 * u, 300 - 230 * u) for u in [i / 30 for i in range(31)]]
+    d.line(neck, fill=P, width=34, joint="curve")
+    hx, hy = neck[-1]; d.ellipse([hx - 45, hy - 45, hx + 45, hy + 40], fill=P)                 # tête
+    d.polygon([(hx + 30, hy - 5), (hx + 105, hy + 25), (hx + 30, hy + 30)], fill=(255, 240, 230)); d.polygon([(hx + 85, hy + 16), (hx + 105, hy + 25), (hx + 82, hy + 30)], fill=(20, 10, 30))
+    d.rounded_rectangle([hx - 40, hy - 22, hx + 40, hy + 4], radius=10, fill=(80, 230, 255)); d.line([(hx - 40, hy - 12), (hx - 55, hy - 18)], fill=(20, 10, 30), width=6)
+    g = im.filter(ImageFilter.GaussianBlur(14)); out = Image.new("RGBA", im.size, (0, 0, 0, 0)); out.alpha_composite(g); out.alpha_composite(im)
+    return out
+
+def render(name, look, segs, credit, voice_path, out_dir, hook_text, opts=None):
+    opts = opts or {}; mascot = flamingo()
     L = V.LOOKS[look]; B = V.build_look(L); music = L.get("music", look)
     scene = SCENES[L["scene"]]() if L.get("scene") else None
     veil = B["veil"].copy(); veil.putalpha(veil.getchannel("A").point(lambda a: int(a * 0.7)))
@@ -90,6 +109,12 @@ def render(name, look, segs, credit, voice_path, out_dir, hook_text):
             pr = 1 if j < i else ((t - starts[i]) / (ends[i] - starts[i]) if j == i else 0)
             if pr > 0: d.rounded_rectangle([x0, 60, x0 + gw * min(pr, 1), 70], radius=5, fill=V.WHITE)
         d.text((60, 90), "Vice City Times", font=V.F(V.SCRIPT, 62), fill=V.WHITE)
+        if opts.get("num"):
+            lab = f"SECRET #{opts['num']:02d}"; tw = d.textlength(lab, font=V.F(V.ANTON, 48))
+            d.rounded_rectangle([V.W - 90 - tw, 92, V.W - 50, 160], radius=16, fill=L["accent"]); d.text((V.W - 70 - tw, 96), lab, font=V.F(V.ANTON, 48), fill=L["accent_ink"])
+        if i == n - 1 and opts.get("num"):
+            k = min(1, st / 0.35); ease = 1 - (1 - k) ** 3
+            im.alpha_composite(mascot, (V.W - 360, int(V.H - 560 * ease + 8 * math.sin(t * 5)) - 10))
         pill = Image.new("RGBA", (V.W, V.H), (0, 0, 0, 0)); ImageDraw.Draw(pill).rounded_rectangle([40, 1335, 760, 1450], radius=24, fill=(14, 4, 26, 190)); im.alpha_composite(pill)
         d = ImageDraw.Draw(im); d.text((62, 1345), V.HANDLE, font=V.F(V.POPB, 40), fill=V.WHITE); d.text((62, 1397), credit, font=V.F(V.POP, 27), fill=(255, 225, 240))
         rgb = im.convert("RGB")
@@ -148,11 +173,41 @@ SHORTS = {
    (17.5, "THE LAST ONE", "THE LAST ONE IS IN A *RECORDING BOOTH* AT THE *JACK OF HEARTS* CLUB."),
    (21.5, "PLAY IT", "THEN PLAY THEM ON ANY *CAR RADIO*."),
    (23.5, None, "*FOLLOW* FOR MORE.")], "Via PowerPyx / Destructoid"),
+ # Nouveau format : série numérotée, bonus à la fin, teaser du prochain épisode, mascotte
+ "vct7-08-paulwalker": ("garage", "PAUL WALKER'S CAR IS IN *GTA 6*", [
+   (0.0, None, "ROCKSTAR HID PAUL WALKER'S CAR IN GTA 6."),
+   (2.5, "THE CAR", "THE *GREEN TUNER* FROM THE FIRST *FAST AND FURIOUS*."),
+   (5.5, "STEP 1", "DRIVE TO *VESPUCCI ISLAND*, IN VICE CITY."),
+   (8.0, "STEP 2", "FIND THE *VILLA*, AND BREAK INTO THE *GARAGE*."),
+   (11.0, "FOUND IT", "THERE IT IS. *BRIGHT GREEN*, WITH *NEON UNDERGLOW*."),
+   (14.0, "STEP 3", "STEAL IT, AND *REGISTER IT* AS YOURS."),
+   (16.5, "BONUS", "BUT FIRST, *OPEN THE TRUNK*."),
+   (18.0, "WAIT...", "A *SNAKE* JUMPS OUT. BECAUSE IN ENGLAND, A TRUNK IS A *BOOT*."),
+   (22.0, "TOY STORY", "*THERE'S A SNAKE IN MY BOOT!* TOY STORY."),
+   (25.0, "TOMORROW", "TOMORROW: A DOG THAT RIDES A JET SKI *IN REAL LIFE*.")], "Via Games.gg / Gfinity / Insider Gaming", {"num": 8}),
+ "vct7-09-realdog": ("realdog", "COOL DOG IS *REAL*?", [
+   (0.0, None, "THE JET SKI DOG FROM GTA 6 HAS A REAL-LIFE TWIN."),
+   (3.0, "FLORIDA", "IN FLORIDA, A MAN *FILMED A DOG* RIDING A JET SKI."),
+   (6.0, "HIS WORDS", "HE SAID HE THOUGHT HE WAS *HALLUCINATING*."),
+   (8.5, "SINCE 2024", "THE VIDEOS GO BACK TO *2024*. THE DOG EVEN MADE THE *LOCAL NEWS*."),
+   (13.0, "IN GTA 6", "IN GTA 6, A DOG ON A JET SKI *SAVES YOU AT SEA*."),
+   (16.0, "COPY?", "DID ROCKSTAR COPY HIM? *THEY NEVER SAID*."),
+   (18.5, "LEONIDA", "BUT LEONIDA IS FULL OF *REAL FLORIDA STORIES*."),
+   (21.5, "TOMORROW", "TOMORROW: *TWO SECRET PLAYLISTS* HIDDEN IN VICE CITY.")], "Story via Miami New Times (video: Aldo Hafez) · illustration", {"num": 9}),
+ "vct7-10-playlists": ("club", "2 *SECRET* PLAYLISTS", [
+   (0.0, None, "GTA 6 HAS TWO SECRET PLAYLISTS MOST PLAYERS WILL NEVER HEAR."),
+   (3.5, "LOCKED", "THEY'RE LOCKED. YOU UNLOCK THEM WITH YOUR *PHONE*."),
+   (6.5, "#1", "FIRST, *THE VAULT*. SCAN THE *RED POSTER* INSIDE THE VAULT NIGHTCLUB, IN *DOWNTOWN VICE CITY*."),
+   (11.5, "#2", "SECOND, *THE SNIPER OF LA PERLE*. SCAN *FOUR POSTERS*."),
+   (15.0, "3 IN LA PERLE", "THREE ARE IN *SHOPS* IN *LA PERLE*."),
+   (17.5, "THE LAST ONE", "THE LAST ONE IS IN A *RECORDING BOOTH* AT THE *JACK OF HEARTS* CLUB."),
+   (21.5, "BONUS", "BONUS: YOU NEED BOTH FOR *100% COMPLETION*."),
+   (24.0, "NEXT", "FOLLOW FOR *SECRET NUMBER 11*.")], "Via PowerPyx / Destructoid", {"num": 10}),
 }
 
 if __name__ == "__main__":
     if sys.argv[1] == "pauses":
         sp = speech_intervals(load_voice(sys.argv[2])); print([(round(a, 2), round(b, 2)) for a, b in sp]); sys.exit()
     out, nm, vp = sys.argv[1], sys.argv[2], sys.argv[3]; os.makedirs(out, exist_ok=True)
-    look, hook, segs, credit = SHORTS[nm]
-    print("ok", nm, round(render(nm, look, segs, credit, vp, out, hook), 1), "s", flush=True)
+    look, hook, segs, credit, *rest = SHORTS[nm]
+    print("ok", nm, round(render(nm, look, segs, credit, vp, out, hook, rest[0] if rest else None), 1), "s", flush=True)

@@ -48,3 +48,9 @@ Format : fait · source · date de vérification. Revérifier tout fait de plus 
 - Vice City (2002) : œuf « Happy Easter » sur l'héliport VCN au centre-ville · GamesRadar (fait historique)
 - Playlists secrètes : « The Vault » = 1 affiche rouge dans l'entrée du club The Vault (Downtown Vice City), puis Radio > The Vault ; « The Sniper of La Perle » = 4 affiches (3 à La Perle : Aunt Zola's Soul Food, TWA Ponya Tattoo, Drip Drops ; 1 à Crosstown : club Jack of Hearts, cabine d'enregistrement est, 2e étage), puis On Demand · PowerPyx, Destructoid, RankedBoost
 - À NE PAS écrire : l'artiste derrière The Sniper of La Perle (non confirmé dans nos sources) ; Ninja Turtles (emplacements contradictoires) ; Pennywise de l'ascenseur (une seule source)
+
+## Lot 4 (vérifié le 30/11/2026)
+- Voiture hommage à Paul Walker (Fast and Furious) : Maibatsu '97 Penumbra FF, verte, néon dessous, garage d'une villa sur Vespucci Island (Rialto Islands, Vice City) ; on casse une porte pour entrer ; on peut la voler et l'enregistrer ; dans le coffre un serpent bondit = clin d'œil à Toy Story · Games.gg, Gfinity, Insider Gaming, AlcastHQ, TheClick, FandomWire
+- Vrai chien en jet ski en Floride : filmé par Aldo Hafez, vidéos depuis le printemps 2024, déjà passé aux infos locales, identités du chien et du maître inconnues · Miami New Times. AUCUN lien confirmé avec Cool Dog : dire « Rockstar n'a rien dit »
+- Le trailer de GTA 6 reprend de vraies histoires de Floride (ex. « Miami Joker ») · Destructoid
+- Les 2 playlists secrètes comptent pour le 100 % · PowerPyx

@@ -40,6 +40,10 @@ LOOKS = {
                   accent=(255, 218, 80), accent_ink=INK, hi=(255, 90, 170), shadow=(60, 20, 90), trans="dark_zoom", scene="tower", music="mystery"),
     "club": dict(top=(14, 4, 30), mid=(50, 10, 70), low=(90, 20, 110), sun=((255, 50, 90), (255, 50, 90)), grid=(255, 64, 160),
                  accent=(255, 50, 90), accent_ink=WHITE, hi=(80, 230, 255), shadow=(150, 20, 90), trans="glitch", scene="club", music="hype"),
+    "garage": dict(top=(12, 6, 36), mid=(70, 20, 100), low=(150, 50, 120), sun=((60, 220, 80), (60, 220, 80)), grid=(60, 220, 80),
+                   accent=(60, 230, 90), accent_ink=INK, hi=(60, 230, 90), shadow=(20, 60, 160), trans="glitch", scene="garage", music="hype"),
+    "realdog": dict(top=(30, 10, 70), mid=(190, 60, 130), low=(255, 150, 90), sun=((255, 225, 140), (255, 225, 140)), grid=(255, 64, 160),
+                    accent=(255, 64, 160), accent_ink=WHITE, hi=(255, 218, 80), shadow=(120, 20, 90), trans="wipe", scene="realdog", music="tips"),
     "tips": dict(top=(60, 16, 70), mid=(240, 90, 90), low=(255, 190, 90), sun=((255, 240, 150), (255, 110, 70)),
                  grid=(255, 170, 70), accent=(255, 218, 80), accent_ink=INK, hi=(255, 218, 80), shadow=(230, 60, 90), trans="slide"),
 }

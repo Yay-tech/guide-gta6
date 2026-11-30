@@ -4,6 +4,11 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 W, H = 1080, 1920
+from PIL import ImageFont
+_FC = {}
+def _font(sz):
+    if sz not in _FC: _FC[sz] = ImageFont.truetype("/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf", sz)
+    return _FC[sz]
 INK = (16, 6, 28)
 def lerp(a, b, t): t = max(0, min(1, t)); return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
@@ -142,6 +147,22 @@ def build_suburb():
     return draw
 
 
+def jetski(t):
+    """Chien à lunettes sur jet ski (520x300)."""
+    js = Image.new("RGBA", (520, 300), (0, 0, 0, 0)); jd = ImageDraw.Draw(js)
+    jd.polygon([(20, 200), (470, 200), (510, 160), (400, 140), (120, 150)], fill=(255, 64, 160))
+    jd.polygon([(20, 200), (470, 200), (450, 230), (60, 235)], fill=(30, 10, 50))
+    jd.line([(380, 150), (420, 80)], fill=INK, width=10); jd.line([(395, 80), (450, 80)], fill=INK, width=10)
+    # chien
+    jd.rounded_rectangle([250, 90, 380, 165], radius=30, fill=(200, 140, 70))       # corps
+    jd.rectangle([255, 110, 375, 150], fill=(255, 140, 30))                          # gilet
+    jd.ellipse([330, 20, 420, 105], fill=(210, 150, 80))                             # tête
+    jd.ellipse([400, 55, 445, 90], fill=(190, 130, 65)); jd.ellipse([432, 62, 448, 76], fill=INK)  # museau
+    jd.polygon([(335, 40), (310, 90), (345, 70)], fill=(140, 90, 40))                # oreille
+    jd.rounded_rectangle([355, 40, 425, 68], radius=12, fill=(80, 230, 255)); jd.line([(330, 54), (360, 54)], fill=INK, width=6)  # lunettes
+    tail = 10 * math.sin(t * 14); jd.line([(252, 110), (215, 80 + tail)], fill=(200, 140, 70), width=12)
+    return js
+
 # ---------- 4. Océan au coucher du soleil : île aux palmiers, chien en jet ski ----------
 def build_ocean():
     sea_y = int(H * 0.56)
@@ -156,20 +177,6 @@ def build_ocean():
     d.ellipse([640, sea_y - 60, 1180, sea_y + 50], fill=INK)
     p1, p2 = palm(420, -1), palm(330, 1)
     base.alpha_composite(p1, (720, sea_y - 400)); base.alpha_composite(p2, (900, sea_y - 320))
-    def jetski(t):
-        js = Image.new("RGBA", (520, 300), (0, 0, 0, 0)); jd = ImageDraw.Draw(js)
-        jd.polygon([(20, 200), (470, 200), (510, 160), (400, 140), (120, 150)], fill=(255, 64, 160))
-        jd.polygon([(20, 200), (470, 200), (450, 230), (60, 235)], fill=(30, 10, 50))
-        jd.line([(380, 150), (420, 80)], fill=INK, width=10); jd.line([(395, 80), (450, 80)], fill=INK, width=10)
-        # chien
-        jd.rounded_rectangle([250, 90, 380, 165], radius=30, fill=(200, 140, 70))       # corps
-        jd.rectangle([255, 110, 375, 150], fill=(255, 140, 30))                          # gilet
-        jd.ellipse([330, 20, 420, 105], fill=(210, 150, 80))                             # tête
-        jd.ellipse([400, 55, 445, 90], fill=(190, 130, 65)); jd.ellipse([432, 62, 448, 76], fill=INK)  # museau
-        jd.polygon([(335, 40), (310, 90), (345, 70)], fill=(140, 90, 40))                # oreille
-        jd.rounded_rectangle([355, 40, 425, 68], radius=12, fill=(80, 230, 255)); jd.line([(330, 54), (360, 54)], fill=INK, width=6)  # lunettes
-        tail = 10 * math.sin(t * 14); jd.line([(252, 110), (215, 80 + tail)], fill=(200, 140, 70), width=12)
-        return js
     def draw(t):
         im = base.copy(); dd = ImageDraw.Draw(im)
         for k in range(16):  # reflets qui bougent sur l'eau
@@ -273,4 +280,83 @@ def build_club():
         return im
     return draw
 
-SCENES = {"portal": build_portal, "desert": build_desert, "suburb": build_suburb, "ocean": build_ocean, "tower": build_tower, "club": build_club}
+# ---------- 7. Garage de villa la nuit : voiture de sport verte, néon dessous, serpent dans le coffre ----------
+def build_garage():
+    base = gradient([(0, (12, 6, 36)), (0.45, (70, 20, 100)), (0.62, (150, 50, 120)), (0.63, (24, 12, 40)), (1, (14, 8, 24))]); stars(base, 90, 700)
+    d = ImageDraw.Draw(base)
+    d.ellipse([140, 200, 300, 360], fill=(250, 240, 255)); d.ellipse([180, 185, 330, 335], fill=(40, 16, 70))
+    gy = int(H * 0.63)
+    d.rectangle([60, gy - 520, W - 60, gy + 260], fill=(36, 20, 60))                # villa
+    d.polygon([(30, gy - 520), (W // 2, gy - 700), (W - 30, gy - 520)], fill=(28, 14, 48))
+    for wx in (130, W - 330):
+        d.rectangle([wx, gy - 440, wx + 200, gy - 300], fill=(255, 190, 110))
+    d.rectangle([150, gy - 60, W - 150, gy + 470], fill=(20, 10, 30))               # ouverture du garage
+    d.rectangle([150, gy - 60, W - 150, gy + 10], fill=(60, 40, 80))                # porte relevée
+    for k in range(4): d.line([(150, gy - 50 + k * 16), (W - 150, gy - 50 + k * 16)], fill=(40, 26, 60), width=3)
+    d.rectangle([0, gy + 470, W, H], fill=(16, 8, 26))
+    lamp = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(lamp).polygon([(W // 2 - 40, gy + 20), (W // 2 + 40, gy + 20), (W - 170, gy + 470), (170, gy + 470)], fill=(255, 220, 160, 40))
+    base.alpha_composite(lamp.filter(ImageFilter.GaussianBlur(10)))
+    pl, pr = palm(900, 1), palm(780, -1).transpose(Image.FLIP_LEFT_RIGHT)
+    cy = gy + 330
+    def car(im, t):
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+        pulse = 0.6 + 0.4 * (0.5 + 0.5 * math.sin(t * 4))
+        ld.rounded_rectangle([230, cy + 70, W - 230, cy + 110], radius=20, fill=(40, 255, 120, int(200 * pulse)))
+        im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(26))); im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(8)))
+        cd = ImageDraw.Draw(im)
+        body = [(210, cy + 70), (200, cy + 10), (260, cy - 20), (420, cy - 40), (520, cy - 110), (700, cy - 115), (800, cy - 50), (880, cy - 35), (880, cy + 70)]
+        cd.polygon(body, fill=(60, 220, 80))
+        cd.polygon([(540, cy - 100), (690, cy - 104), (770, cy - 50), (470, cy - 45)], fill=(20, 30, 50))     # vitres
+        cd.line([(610, cy - 104), (600, cy - 44)], fill=(60, 220, 80), width=8)
+        cd.polygon([(260, cy + 10), (620, cy - 25), (860, cy - 10), (860, cy + 10), (600, cy + 5), (300, cy + 35)], fill=(40, 120, 255))  # bande déco
+        cd.rectangle([190, cy - 60, 230, cy - 50], fill=(30, 30, 40)); cd.line([(205, cy - 50), (215, cy - 15)], fill=(30, 30, 40), width=8)  # aileron
+        for wx in (330, 760):
+            cd.ellipse([wx - 62, cy + 18, wx + 62, cy + 142], fill=(14, 10, 20)); cd.ellipse([wx - 34, cy + 46, wx + 34, cy + 114], fill=(180, 190, 210))
+        # le coffre s'ouvre et un serpent bondit, en boucle
+        c = (t % 4.0) / 4.0
+        if c > 0.55:
+            k = min(1, (c - 0.55) / 0.12); cd.line([(210, cy - 20), (210 - 60 * k, cy - 20 - 110 * k)], fill=(50, 200, 70), width=14)
+            if c > 0.65:
+                s2 = min(1, (c - 0.65) / 0.1); pts = []
+                for i in range(30):
+                    u = i / 29; pts.append((230 - 220 * u * s2, cy - 30 - 260 * u * s2 + 18 * math.sin(u * 12 + t * 8)))
+                cd.line(pts, fill=(240, 200, 40), width=18); hx, hy = pts[-1]
+                cd.ellipse([hx - 26, hy - 20, hx + 26, hy + 20], fill=(240, 200, 40)); cd.ellipse([hx - 12, hy - 10, hx - 2, hy], fill=INK)
+                cd.line([(hx - 26, hy + 4), (hx - 50, hy + 10)], fill=(255, 50, 90), width=5)
+    def draw(t):
+        im = base.copy(); car(im, t)
+        im.alpha_composite(pl, (-380, H - 900)); im.alpha_composite(pr, (W - 420, H - 780))
+        return im
+    return draw
+
+# ---------- 8. Vrai ou jeu : vidéo amateur en Floride (haut) contre GTA 6 (bas) ----------
+def build_realdog():
+    ocean = build_ocean(); split = 820
+    real = gradient([(0, (150, 190, 220)), (0.25, (190, 215, 230)), (0.3, (60, 100, 60)), (0.36, (40, 80, 50)), (0.37, (90, 110, 90)), (1, (70, 90, 80))], h=split)
+    rd = ImageDraw.Draw(real)
+    for k in range(9): rd.ellipse([k * 140 - 60, 190, k * 140 + 120, 330], fill=(50, 90, 55))
+    rng = np.random.default_rng(1)
+    def draw(t):
+        im = ocean(t)
+        top = real.copy(); td = ImageDraw.Draw(top)
+        for k in range(6):
+            y = 360 + k * 70; td.line([(x, y + 6 * math.sin(x / 50 + t * 2 + k)) for x in range(0, W + 20, 20)], fill=(120, 140, 125), width=3)
+        x = int(W / 2 - 260 + 200 * math.sin(t * 0.5 + 1)); js = jetski(t).resize((416, 240))
+        top.alpha_composite(js, (x, 470 + int(8 * math.sin(t * 3))))
+        g = np.array(top.convert("L")).astype(float); col = np.array(top.convert("RGB")).astype(float)
+        mix = col * 0.45 + g[..., None] * 0.55 + rng.normal(0, 9, col.shape)  # couleurs ternes + grain : vidéo de téléphone
+        top = Image.fromarray(np.clip(mix, 0, 255).astype(np.uint8)).convert("RGBA")
+        sh = int(4 * math.sin(t * 7)); im.alpha_composite(top, (sh, 0))
+        d = ImageDraw.Draw(im)
+        for (x0, y0, dx, dy) in ((40, 170, 1, 1), (W - 40, 170, -1, 1), (40, split - 40, 1, -1), (W - 40, split - 40, -1, -1)):
+            d.line([(x0, y0), (x0 + 70 * dx, y0)], fill=(255, 255, 255), width=6); d.line([(x0, y0), (x0, y0 + 70 * dy)], fill=(255, 255, 255), width=6)
+        if (t % 1.2) < 0.7: d.ellipse([W - 230, 200, W - 200, 230], fill=(255, 40, 40))
+        d.text((W - 190, 196), "REC", font=_font(34), fill=(255, 255, 255))
+        d.text((80, split - 110), "REAL LIFE · FLORIDA · 2024 · ILLUSTRATION", font=_font(30), fill=(255, 255, 255))
+        d.rounded_rectangle([W - 250, split + 30, W - 60, split + 100], radius=18, fill=(255, 64, 160)); d.text((W - 222, split + 38), "IN GTA 6", font=_font(36), fill=(255, 255, 255))
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(lay).rectangle([0, split - 5, W, split + 5], fill=(255, 64, 160, 255))
+        im.alpha_composite(glow(lay, 12, 2))
+        return im
+    return draw
+
+SCENES = {"portal": build_portal, "desert": build_desert, "suburb": build_suburb, "ocean": build_ocean, "tower": build_tower, "club": build_club, "garage": build_garage, "realdog": build_realdog}
