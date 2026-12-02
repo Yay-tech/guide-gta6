@@ -22,3 +22,9 @@ Format : date · heure · plateforme · texte · média · crédit · lien
 - vct_boom.py : 1 à 3 mots géants à la fois, éclats BD, lignes de vitesse en intro, zooms, secousses, flashs, boom grave à chaque étape, pops sur les mots, volume normalisé à -14 LUFS
 - en-v8 : vct7-08-paulwalker.mp4 et vct7-09-realdog.mp4 remplacent les versions en-v7
 - Son : les fichiers ont bien une piste audio ; l'aperçu du chat démarre souvent en muet
+
+## Lot voix n°4 (02/12/2026, ancien montage à la demande de Yaya)
+- vct8-10-ufo.mp4 (32 s) · SECRET #10 · annonce Dexter
+- vct8-11-dexter.mp4 (27 s) · SECRET #11 · annonce Bigfoot
+- vct8-12-bigfoot.mp4 (24 s) · SECRET #12 · « Follow for secret 13 »
+- Yaya trouve le montage explosif (vct_boom.py) « trop » : on garde vct_voice.py

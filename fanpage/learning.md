@@ -16,3 +16,4 @@
 - Test A/B : même secret (œuf de la tour), sans voix 171 vues, avec voix + accroche courte 1,1k. La voix off devient obligatoire.
 - Les secrets plafonnent vers 1,1k : nouveau format testé (badge SECRET #N, bonus avant la fin, teaser de l'épisode suivant, mascotte flamant rose).
 - Rumeurs (25) et conseils génériques (349) : à arrêter.
+- 02/12 : montage explosif style MrBeast rejeté par Yaya (« c'est trop »). Le captivant passe par le texte : promesse, rebondissement, récompense à la fin, annonce du lendemain.
