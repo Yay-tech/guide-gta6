@@ -44,6 +44,12 @@ LOOKS = {
                    accent=(60, 230, 90), accent_ink=INK, hi=(60, 230, 90), shadow=(20, 60, 160), trans="glitch", scene="garage", music="hype"),
     "realdog": dict(top=(30, 10, 70), mid=(190, 60, 130), low=(255, 150, 90), sun=((255, 225, 140), (255, 225, 140)), grid=(255, 64, 160),
                     accent=(255, 64, 160), accent_ink=WHITE, hi=(255, 218, 80), shadow=(120, 20, 90), trans="wipe", scene="realdog", music="tips"),
+    "ufo": dict(top=(4, 8, 24), mid=(14, 30, 60), low=(30, 60, 70), sun=((120, 255, 200), (120, 255, 200)), grid=(120, 255, 200),
+                accent=(120, 255, 200), accent_ink=INK, hi=(120, 255, 200), shadow=(10, 60, 50), trans="dark_zoom", scene="ufo", music="mystery"),
+    "dexter": dict(top=(10, 6, 30), mid=(60, 20, 70), low=(120, 40, 80), sun=((255, 60, 70), (255, 60, 70)), grid=(255, 60, 70),
+                   accent=(255, 50, 70), accent_ink=WHITE, hi=(255, 80, 90), shadow=(90, 10, 30), trans="glitch", scene="dexter", music="mystery"),
+    "swamp": dict(top=(6, 14, 18), mid=(16, 40, 40), low=(40, 70, 60), sun=((255, 210, 60), (255, 210, 60)), grid=(140, 220, 120),
+                  accent=(255, 210, 60), accent_ink=INK, hi=(255, 210, 60), shadow=(30, 60, 30), trans="dark_zoom", scene="swamp", music="mystery"),
     "tips": dict(top=(60, 16, 70), mid=(240, 90, 90), low=(255, 190, 90), sun=((255, 240, 150), (255, 110, 70)),
                  grid=(255, 170, 70), accent=(255, 218, 80), accent_ink=INK, hi=(255, 218, 80), shadow=(230, 60, 90), trans="slide"),
 }

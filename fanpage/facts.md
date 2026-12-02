@@ -54,3 +54,8 @@ Format : fait · source · date de vérification. Revérifier tout fait de plus 
 - Vrai chien en jet ski en Floride : filmé par Aldo Hafez, vidéos depuis le printemps 2024, déjà passé aux infos locales, identités du chien et du maître inconnues · Miami New Times. AUCUN lien confirmé avec Cool Dog : dire « Rockstar n'a rien dit »
 - Le trailer de GTA 6 reprend de vraies histoires de Floride (ex. « Miami Joker ») · Destructoid
 - Les 2 playlists secrètes comptent pour le 100 % · PowerPyx
+
+## Lot 5 (vérifié le 02/12/2026)
+- OVNI : Kelly County, route de terre au nord-ouest du Starlet Motel, à l'est de Port Gellhorn, vers 2 h du matin, seul ; voiture aux phares qui clignotent, vêtements éparpillés, rayon ; on se réveille porté disparu depuis des jours ; code 2314 ; base secrète à Mariana County ; trophée The Truth Is Out There ; l'alien sauvé donne un bonus permanent santé, endurance, concentration · VGC, Dexerto, Beebom, Gamesfuze, NerdSnack, Dexerto FR
+- Dexter : Trinity Apartments, Washington Island (Vice City), immeuble bleu pâle au bord de l'eau, appartement d'angle au 2e étage ; on ne peut pas entrer ; kit sur le toit par l'échelle à l'arrière ; bateau au ponton ; Michael C. Hall « informé », « pas consulté », content d'être « folded into the zeitgeist » · Insider Gaming, KeenGamer, Dexerto, GTABoom
+- Skunk Ape (Bigfoot) : marais au sud de Cottonmouth Lake, sous Hamlet ; affiches vers Key Lento et Hamlet ; grognements + Focus Mode ; on s'évanouit (on voit ses pieds) ; quête de Kirk (Strangers & Freaks), « Mr. Mangrove » ; montant de la récompense non retenu (une seule source) · PowerPyx, Gfinity, Dexerto, Beebom, GTABase

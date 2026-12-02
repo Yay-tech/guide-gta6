@@ -359,4 +359,107 @@ def build_realdog():
         return im
     return draw
 
-SCENES = {"portal": build_portal, "desert": build_desert, "suburb": build_suburb, "ocean": build_ocean, "tower": build_tower, "club": build_club, "garage": build_garage, "realdog": build_realdog}
+# ---------- 9. Route de campagne à 2 h du matin : voiture aux phares qui clignotent, OVNI et rayon ----------
+def build_ufo():
+    base = gradient([(0, (4, 8, 24)), (0.5, (14, 30, 60)), (0.7, (30, 60, 70)), (0.71, (10, 20, 16)), (1, (6, 12, 10))]); stars(base, 220, 1300)
+    d = ImageDraw.Draw(base); gy = int(H * 0.71)
+    for k in range(22):  # forêt de pins
+        x = k * 55 - 20 + (k * 37) % 30; h = 160 + (k * 53) % 200
+        d.polygon([(x, gy), (x + 40, gy - h), (x + 80, gy)], fill=(8, 22, 16))
+    d.polygon([(W // 2 - 60, gy), (W // 2 + 60, gy), (W + 200, H), (-200, H)], fill=(24, 22, 26))  # chemin de terre
+    for k in range(7): d.ellipse([200 + k * 110, gy + 120 + (k * 47) % 300, 240 + k * 110, gy + 140 + (k * 47) % 300], fill=(150, 150, 170))  # vêtements éparpillés
+    def draw(t):
+        im = base.copy(); lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+        ux = W // 2 + 120 * math.sin(t * 0.6); uy = 470 + 25 * math.sin(t * 1.3)
+        beam = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(beam).polygon([(ux - 70, uy + 40), (ux + 70, uy + 40), (ux + 260, gy + 40), (ux - 260, gy + 40)], fill=(190, 255, 220, 70 + int(30 * math.sin(t * 6))))
+        im.alpha_composite(beam.filter(ImageFilter.GaussianBlur(12)))
+        py = gy - 40 - 260 * ((t * 0.25) % 1)  # silhouette aspirée
+        ImageDraw.Draw(im).ellipse([ux - 14, py - 70, ux + 14, py - 40], fill=(20, 20, 30)); ImageDraw.Draw(im).rounded_rectangle([ux - 18, py - 40, ux + 18, py + 30], radius=8, fill=(20, 20, 30))
+        ld.ellipse([ux - 230, uy - 30, ux + 230, uy + 60], fill=(160, 170, 190, 255)); ld.ellipse([ux - 100, uy - 90, ux + 100, uy + 20], fill=(120, 255, 200, 230))
+        for k in range(8):
+            a = t * 3 + k * math.pi / 4; lx = ux + 190 * math.cos(a)
+            if math.sin(a) > -0.2: ld.ellipse([lx - 14, uy + 10, lx + 14, uy + 38], fill=[(255, 60, 90), (255, 218, 80), (80, 230, 255)][k % 3] + (255,))
+        # voiture au bord de la route, portes ouvertes, phares qui clignotent
+        cd = ImageDraw.Draw(im); cx, cy = 150, gy + 130
+        cd.rounded_rectangle([cx, cy, cx + 300, cy + 90], radius=24, fill=(40, 44, 60)); cd.rectangle([cx + 70, cy - 55, cx + 220, cy + 5], fill=(30, 34, 46))
+        cd.polygon([(cx + 220, cy - 50), (cx + 300, cy - 90), (cx + 300, cy + 10)], fill=(50, 54, 72))
+        for wx in (cx + 60, cx + 240): cd.ellipse([wx - 34, cy + 60, wx + 34, cy + 128], fill=(10, 10, 14))
+        if (t % 0.5) < 0.25:
+            ld.polygon([(cx + 300, cy + 30), (cx + 700, cy - 40), (cx + 700, cy + 120)], fill=(255, 250, 200, 120)); ld.ellipse([cx + 285, cy + 20, cx + 315, cy + 50], fill=(255, 255, 220, 255))
+        im.alpha_composite(glow(lay, 14, 1))
+        return im
+    return draw
+
+# ---------- 10. Résidence bleu pâle au bord de l'eau la nuit : appartement du coin éclairé, bateau au ponton ----------
+def build_dexter():
+    base = gradient([(0, (10, 6, 30)), (0.45, (60, 20, 70)), (0.55, (120, 40, 80)), (0.56, (16, 10, 30)), (1, (8, 6, 18))]); stars(base, 80, 800)
+    d = ImageDraw.Draw(base); wy = int(H * 0.72)
+    bx0, bx1, by = 120, W - 80, 560
+    d.rectangle([bx0, by, bx1, wy], fill=(120, 170, 200))                       # immeuble bleu pâle
+    d.rectangle([bx0 - 20, by - 30, bx1 + 20, by], fill=(90, 130, 160))
+    for fl in range(3):
+        y = by + 60 + fl * 220; d.rectangle([bx0, y + 140, bx1, y + 160], fill=(80, 120, 150))  # coursives
+        for k in range(5):
+            x = bx0 + 40 + k * 170; d.rectangle([x, y, x + 110, y + 120], fill=(30, 40, 70))
+    d.rectangle([bx0 - 50, by + 60, bx0, wy], fill=(70, 110, 140))
+    for k in range(9): d.line([(bx0 - 50, by + 80 + k * 70), (bx0, by + 60 + k * 70)], fill=(40, 70, 100), width=6)  # escalier
+    d.line([(bx1 - 30, by - 200), (bx1 - 30, by)], fill=(40, 60, 80), width=8)  # échelle vers le toit
+    for k in range(8): d.line([(bx1 - 50, by - 190 + k * 25), (bx1 - 10, by - 190 + k * 25)], fill=(40, 60, 80), width=5)
+    d.rectangle([bx1 - 220, by - 60, bx1 - 120, by - 30], fill=(40, 30, 40))      # mallette sur le toit
+    d.rectangle([0, wy, W, H], fill=(10, 18, 40)); d.rectangle([60, wy - 10, 600, wy + 20], fill=(70, 50, 40))  # eau + ponton
+    pl = palm(700, 1)
+    def draw(t):
+        im = base.copy(); dd = ImageDraw.Draw(im)
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+        fl = 0.75 + 0.25 * math.sin(t * 9) * math.sin(t * 2.3)
+        x, y = bx0 + 40, by + 60 + 220   # appartement du coin, 2e étage : lumière rouge qui vacille
+        ld.rectangle([x, y, x + 110, y + 120], fill=(255, 60, 70, int(255 * fl)))
+        ld.rectangle([bx1 - 220, by - 60, bx1 - 120, by - 30], outline=(255, 60, 70, 200), width=4)
+        for k in range(10):
+            yy = wy + 40 + k * 60; ph = t * 1.2 + k
+            dd.line([(xx, yy + 6 * math.sin(xx / 60 + ph)) for xx in range(0, W + 20, 20)], fill=(30, 50, 100), width=3)
+        bxp = 180 + int(10 * math.sin(t * 1.5)); byp = wy + 40 + int(6 * math.sin(t * 2))   # bateau
+        dd.polygon([(bxp, byp), (bxp + 420, byp), (bxp + 360, byp + 70), (bxp + 40, byp + 70)], fill=(230, 230, 240))
+        dd.rectangle([bxp + 120, byp - 70, bxp + 280, byp], fill=(200, 210, 230)); dd.rectangle([bxp + 140, byp - 55, bxp + 260, byp - 25], fill=(30, 40, 70))
+        im.alpha_composite(glow(lay, 16, 1)); im.alpha_composite(pl, (W - 170, wy - 700))
+        return im
+    return draw
+
+# ---------- 11. Marais la nuit : brume, yeux qui brillent, silhouette poilue qui passe, avis de recherche ----------
+def build_swamp():
+    base = gradient([(0, (6, 14, 18)), (0.5, (16, 40, 40)), (0.66, (40, 70, 60)), (0.67, (10, 24, 20)), (1, (6, 14, 12))]); stars(base, 60, 600)
+    d = ImageDraw.Draw(base); gy = int(H * 0.67)
+    d.ellipse([W - 330, 220, W - 150, 400], fill=(230, 240, 210))
+    for k in range(7):  # cyprès
+        x = k * 170 - 40; d.rectangle([x + 60, gy - 700, x + 95, gy + 30], fill=(14, 28, 22))
+        for j in range(6): d.line([(x + 78, gy - 650 + j * 90), (x + 78 + (-1) ** j * 120, gy - 600 + j * 90)], fill=(14, 28, 22), width=10)
+        for j in range(5): d.line([(x + 60 + j * 10, gy - 600 + j * 70), (x + 50 + j * 10, gy - 420 + j * 70)], fill=(40, 70, 55), width=4)  # mousse
+    d.rectangle([0, gy, W, H], fill=(12, 30, 26))
+    fx, fy = W - 330, gy - 240   # avis de recherche cloué sur un arbre
+    d.rectangle([fx, fy, fx + 220, fy + 290], fill=(230, 215, 170)); d.rectangle([fx + 30, fy + 70, fx + 190, fy + 210], fill=(60, 50, 40))
+    d.ellipse([fx + 80, fy + 90, fx + 140, fy + 150], fill=(20, 16, 12)); d.rectangle([fx + 70, fy + 140, fx + 150, fy + 205], fill=(20, 16, 12))
+    d.text((fx + 30, fy + 15), "HAVE YOU", font=_font(34), fill=(120, 30, 30)); d.text((fx + 50, fy + 225), "SEEN ME?", font=_font(34), fill=(120, 30, 30))
+    def draw(t):
+        im = base.copy()
+        c = (t % 6.0) / 6.0   # la créature traverse au fond toutes les 6 s
+        if 0.15 < c < 0.65:
+            x = int(-200 + (W + 400) * (c - 0.15) / 0.5); y = gy - 60 + int(10 * abs(math.sin(t * 8)))
+            sd = ImageDraw.Draw(im)
+            sd.ellipse([x - 55, y - 300, x + 55, y - 190], fill=(24, 34, 22)); sd.rounded_rectangle([x - 80, y - 210, x + 80, y + 10], radius=50, fill=(24, 34, 22))
+            sd.line([(x - 70, y - 150), (x - 110 + 30 * math.sin(t * 8), y - 20)], fill=(24, 34, 22), width=36)
+            sd.line([(x + 70, y - 150), (x + 110 - 30 * math.sin(t * 8), y - 20)], fill=(24, 34, 22), width=36)
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+        if (t % 4.0) > 0.25:  # deux yeux qui clignent dans le noir
+            ex, ey = 260, gy - 130
+            for o in (0, 46): ld.ellipse([ex + o, ey, ex + o + 22, ey + 14], fill=(255, 210, 60, 255))
+        im.alpha_composite(glow(lay, 10, 2))
+        fog = Image.new("RGBA", (W, H), (0, 0, 0, 0)); fd = ImageDraw.Draw(fog)
+        for k in range(6):
+            x = int((t * (20 + k * 6) + k * 260) % (W + 600)) - 300; y = gy - 80 + k * 60
+            fd.ellipse([x, y, x + 600, y + 120], fill=(180, 210, 200, 40))
+        im.alpha_composite(fog.filter(ImageFilter.GaussianBlur(30)))
+        return im
+    return draw
+
+SCENES = {"portal": build_portal, "desert": build_desert, "suburb": build_suburb, "ocean": build_ocean, "tower": build_tower, "club": build_club, "garage": build_garage, "realdog": build_realdog, "ufo": build_ufo, "dexter": build_dexter, "swamp": build_swamp}
