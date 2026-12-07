@@ -3,6 +3,13 @@
 ## À valider par Yaya
 (rien pour l'instant)
 
+## 2026-12-07
+- Nouvelle page : « Stockage plein : faire de la place pour GTA 6 » (/stockage-plein-gta-6/). Taille du jeu (jusqu'à 212 Go selon Rockstar), place réelle de chaque console, solutions gratuites, limites du disque USB, règles officielles Sony pour un SSD M.2 sur PS5, carte d'extension sur Xbox. Liens Amazon : SSD M.2 PS5 avec dissipateur, carte d'extension Xbox.
+- index.html : lien vers la nouvelle page (« Guides pratiques » et encadré sur la boîte sans disque), FAQ PC complétée, date « Mis à jour le 7 décembre 2026 ». sitemap.xml mis à jour.
+- gta-6-pc : ajout des demandes de retrait (DMCA) de Take-Two qui parlent d'une future sortie commerciale sur PC, sans date. Texte Black Friday périmé remplacé. Date mise à jour.
+- Faits revérifiés : toujours aucune version PC annoncée par Rockstar ; aucune nouvelle hausse ni promo officielle sur les consoles (prix conseillés PS5 et Xbox inchangés) ; ruptures de stock PS5 et prix gonflés chez certains revendeurs.
+- Sources : VGC (20/11/2026), KingofGeek et Presse-citron (05/12/2026), overclocking.com (01/12/2026), Informatique Mania (03/11/2026), aide officielle PlayStation sur le SSD M.2, Xbox Wire (stockage Series X|S), ActuGaming et GTA 6 France (12/11/2026), Windows Central.
+
 ## 2026-11-30
 - Nouvelle page : « Contrôle parental pour GTA 6 sur PS5 et Xbox » (/controle-parental-gta-6/). PEGI 18 expliqué, étapes PS5 (PlayStation Family) et Xbox (Xbox Family Settings), temps de jeu, achats, chat. Liens Amazon : cartes PlayStation Store et Xbox.
 - index.html : lien vers la nouvelle page (« Guides pratiques » et section parents), note sur les ruptures de stock de PS5 depuis la sortie, date « Mis à jour le 30 novembre 2026 ». sitemap.xml mis à jour.
