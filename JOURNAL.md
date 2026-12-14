@@ -3,6 +3,12 @@
 ## À valider par Yaya
 (rien pour l'instant)
 
+## 2026-12-14
+- Nouvelle page : « Offrir GTA 6 à Noël sans se tromper » (/offrir-gta-6-noel/). Les 3 questions avant d'acheter (âge, console, jeu déjà possédé), boîte avec code, offrir en numérique (pas d'envoi direct sur le PS Store, « Acheter comme cadeau » sur Xbox, cartes cadeaux du même pays), idées pour ceux qui ont déjà le jeu, erreurs à éviter. Liens Amazon : GTA 6 PS5 et Xbox, cartes PlayStation Store et Xbox, manettes, casque.
+- index.html : lien vers la nouvelle page (« Guides pratiques »), nouvelle question FAQ « Peut-on jouer sans console ? » (streaming Xbox sur certaines TV Samsung depuis le 8 décembre), date « Mis à jour le 14 décembre 2026 ». sitemap.xml mis à jour.
+- Faits revérifiés : toujours aucune version PC, démo ou date PC annoncée par Rockstar (game.fr, 13/12/2026) ; aucune nouvelle hausse ni promo officielle sur les consoles trouvée ; PS5 toujours en rupture fréquente depuis la sortie.
+- Sources : game.fr (11/12/2026, mis à jour le 13/12), Saffarazzi (07/12/2026), France-Jeunes (02/12/2026), Informatique Mania (03/11/2026), TechPowerUp, PPC Land et Technobezz (annonce Xbox du 08/12/2026), playstation.com/fr-be (cartes PlayStation Store), aide PlayStation sur les codes et régions, Xbox Wire (offrir un jeu numérique), microsoft.com/fr-be (carte cadeau Xbox), Ayther (17/11/2026).
+
 ## 2026-12-07
 - Nouvelle page : « Stockage plein : faire de la place pour GTA 6 » (/stockage-plein-gta-6/). Taille du jeu (jusqu'à 212 Go selon Rockstar), place réelle de chaque console, solutions gratuites, limites du disque USB, règles officielles Sony pour un SSD M.2 sur PS5, carte d'extension sur Xbox. Liens Amazon : SSD M.2 PS5 avec dissipateur, carte d'extension Xbox.
 - index.html : lien vers la nouvelle page (« Guides pratiques » et encadré sur la boîte sans disque), FAQ PC complétée, date « Mis à jour le 7 décembre 2026 ». sitemap.xml mis à jour.
